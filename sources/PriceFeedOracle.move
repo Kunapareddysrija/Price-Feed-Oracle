@@ -3,15 +3,14 @@ module s_addr::PriceFeedOracle {
     use aptos_framework::timestamp;
     use std::vector;
 
-    /// Struct representing a price feed oracle
     struct PriceFeed has store, key {
-        asset_name: vector<u8>,    // Name of the asset (e.g., "BTC", "ETH")
-        current_price: u64,        // Current price in cents (e.g., $50,000 = 5000000)
-        last_updated: u64,         // Timestamp of last price update
-        authorized_updaters: vector<address>, // Addresses allowed to update price
+        asset_name: vector<u8>,    
+        current_price: u64,        
+        last_updated: u64,        
+        authorized_updaters: vector<address>, 
     }
 
-    /// Function to create a new price feed oracle
+   
     public fun create_price_feed(
         creator: &signer, 
         asset_name: vector<u8>, 
@@ -27,7 +26,7 @@ module s_addr::PriceFeedOracle {
         move_to(creator, price_feed);
     }
 
-    /// Function to update the price (only authorized updaters can call this)
+    
     public fun update_price(
         updater: &signer, 
         oracle_owner: address, 
@@ -36,7 +35,7 @@ module s_addr::PriceFeedOracle {
         let updater_addr = signer::address_of(updater);
         let price_feed = borrow_global_mut<PriceFeed>(oracle_owner);
         
-        // Check if updater is authorized
+        
         let i = 0;
         let len = vector::length(&price_feed.authorized_updaters);
         let is_authorized = false;
@@ -48,10 +47,11 @@ module s_addr::PriceFeedOracle {
             i = i + 1;
         };
         
-        assert!(is_authorized, 1); // Error: Unauthorized updater
+        assert!(is_authorized, 1); 
         
-        // Update the price and timestamp
+       
         price_feed.current_price = new_price;
         price_feed.last_updated = timestamp::now_seconds();
     }
+
 }
